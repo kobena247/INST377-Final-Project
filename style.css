@@ -6,8 +6,8 @@
 
 body {
   font-family: Arial, Helvetica, sans-serif;
-  background-color: #ffffff);
-  color: #000000);
+  background-color: #ffffff;
+  color: #000000;
   line-height: 1.5;
   min-height: 100vh;
   display: flex;
@@ -17,10 +17,10 @@ body {
 /* Header and Navigation */
 
 header {
-  background-color: #ffffff);
-  color: #000000);
-  border-top: 5px solid #e21833);
-  border-bottom: 1px solid #000000);
+  background-color: #ffffff;
+  color: #000000;
+  border-top: 5px solid #e21833;
+  border-bottom: 1px solid #000000;
   padding: 14px 24px;
   display: flex;
   justify-content: space-between;
