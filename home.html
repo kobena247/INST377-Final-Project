@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<HTML>
+    <head>
+        <meta char="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>TestuPark - Home</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <header>
+            <a href="home.html" class="brand">
+                <span class="logo-box">P</span>
+                <span>
+                    <span class="brand-title">TestuPark</span>
+                    <span class="brand-subtitle">University of Maryland</span>
+                </span>
+            </a>
+            <!--Navigation Bar-->
+            <nav>
+                <ul>
+                    <li><a href="home.html" class="active">Home</a></li>
+                    <!--WIP-->
+                    <!-- <li><a href="directions.html">Directions</a></li>
+                    <li><a href="about.html">About</a></li> -->
+                </ul>
+            </nav>
+        </header>
+        
+        <!--Page title-->
+        <section class="banner">
+            <div>
+                <h1>Home</h1>
+           </div>
+        </section>
+
+    </body>
+    <main class="two-column">
+
+    <!-- Left Column: Parking Availability -->
+    <section class="sidebar">
+      <div class="card">
+        <p class="label-small">Parking Finder</p>
+        <h2>Where are you headed?</h2>
+
+        <form class="search-form" action="directions.html" method="get">
+          <input type="text" name="query" placeholder="Search campus buildings or lots">
+          <button type="submit">Go</button>
+        </form>
+
+        <div class="filters">
+          <a href="home.html" class="filter-tag">All parking</a>
+          <a href="directions.html" class="filter-tag">Student</a>
+          <a href="directions.html" class="filter-tag">Visitor</a>
+        </div>
+
+        <h3>Nearby Parking</h3>
+
+        <div class="lot-item">
+          <div class="lot-header">
+            <strong>Lot 1</strong>
+            <span class="walk-time">4 min walk</span>
+          </div>
+          <p>Regents Drive - Student parking</p>
+          <!--Parking Availbility from Supabase-->
+          <p><strong>23 spaces available</strong></p>
+          <!--Parking directions from API-->
+          <a href="directions.html" class="text-link">View directions</a>
+        </div>
+
+        <div class="lot-item">
+          <div class="lot-header">
+            <strong>Lot 9B</strong>
+            <span class="walk-time">7 min walk</span>
+          </div>
+          <p>Paint Branch Drive - Student &amp; Visitor</p>
+          <!--Parking Availbility from Supabase-->
+          <p><strong>11 spaces available</strong></p>
+          <!--Parking directions from API-->
+          <a href="directions.html" class="text-link">View directions</a>
+        </div>
+
+        <div class="lot-item">
+          <div class="lot-header">
+            <strong>Lot 6</strong>
+            <span class="walk-time">6 min walk</span>
+          </div>
+          <p>Terrapin Trail - Student parking</p>
+          <!--Parking Availbility from Supabase-->
+          <p><strong>18 spaces available</strong></p>
+          <!--Parking directions from API-->
+          <a href="directions.html" class="text-link">View directions</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Campus Map Overview using API -->
+    <section class="content-area">
+      <div class="map-box">
+        <p class="label-small">UMD Campus</p>
+        <h2>College Park, Maryland</h2>
+        <p>Select a parking lot below to jump straight to walking directions.</p>
+
+        <p>Parking Lot Map</p>
+      </div>
+
+      
+    </section>
+
+  </main>
+
+  <footer>
+    <p>TestuPark - University of Maryland Campus Parking Helper</p>
+  </footer>
+
+</HTML>

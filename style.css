@@ -1,0 +1,368 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(#ffffff);
+  color: var(#000000);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header and Navigation */
+header {
+  background-color: var(#ffffff);
+  color: var(#000000);
+  border-top: 5px solid var(#e21833);
+  border-bottom: 1px solid var(#000000);
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(#000000);
+}
+
+.brand:hover .brand-title {
+  color: var(#e21833);
+}
+
+.logo-box {
+  background-color: var(#e21833);
+  color: var(#ffffff);
+  font-weight: bold;
+  font-size: 20px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.brand-title {
+  font-size: 20px;
+  font-weight: bold;
+  display: block;
+  color: var(#000000);
+}
+
+.brand-subtitle {
+  font-size: 12px;
+  color: var(#454545);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(#000000);
+  font-weight: bold;
+  padding: 8px 6px;
+  border-bottom: 3px solid transparent;
+}
+
+nav a:hover {
+  color: var(#e21833);
+  border-bottom-color: var(#e21833);
+}
+
+nav a.active {
+  color: var(#e21833);
+  border-bottom-color: var(#e21833);
+}
+
+.banner {
+  align-items: center;
+  text-align: center;
+}
+
+
+/* Main Page Containers */
+main {
+  width: 100%; 
+  max-width: 1160px;
+  margin: 24px auto;
+  padding: 0 20px;
+}
+
+.two-column {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.sidebar {
+  flex: 1;
+  min-width: 300px;
+}
+
+.content-area {
+  flex: 2;
+  min-width: 320px;
+}
+
+/* Reusable Cards and Sections */
+
+h2 {
+  color: var(#000000);
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+h3 {
+  color: var(#000000);
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.label-small {
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(#e21833);
+  margin-bottom: 4px;
+}
+
+/* Forms, Inputs, and Buttons */
+.search-form {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+input[type="text"],
+select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(#000000);
+  border-radius: 4px;
+  font-size: 14px;
+  background-color: var(#ffffff);
+  color: var(#000000);
+}
+
+input[type="text"]:focus,
+select:focus {
+  outline: none;
+  border-color: var(#e21833);
+}
+
+.button,
+button {
+  display: inline-block;
+  background-color: var(#e21833);
+  color: var(#ffffff);
+  border: 2px solid var(#e21833);
+  padding: 9px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover,
+button:hover {
+  background-color: var(#9d1123);
+  border-color: var(#9d1123);
+}
+
+/* Secondary Button */
+.button-secondary,
+.button-yellow {
+  background-color: var(#ffffff);
+  color: var(#000000);
+  border: 2px solid var(#000000);
+}
+
+.button-secondary:hover,
+.button-yellow:hover {
+  background-color: var(#ffffff);
+  color: var(#e21833);
+  border-color: var(#e21833);
+}
+
+/* Filter Tabs */
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-tag {
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid var(#000000);
+  color: var(#000000);
+  background-color: var(#ffffff);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.filter-tag:hover {
+  color: var(#e21833);
+  border-color: var(#e21833);
+}
+
+/* Parking Lot List */
+.lot-item {
+  border: 1px solid var(#454545);
+  border-left: 5px solid var(#000000);
+  border-radius: 4px;
+  padding: 12px;
+  margin-bottom: 12px;
+  background-color: var(#ffffff);
+}
+
+.lot-item.selected-lot {
+  border: 1px solid var(#e21833);
+  border-left: 5px solid var(#e21833);
+}
+
+.lot-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+
+/* Campus Map  */
+.map-box {
+  background-color: var(#ffffff);
+  border: 2px solid var(#000000);
+  border-radius: 4px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+.map-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.building {
+  background-color: var(#ffffff);
+  color: var(#000000);
+  border: 1px solid var(#454545);
+  border-radius: 4px;
+  padding: 12px;
+  flex: 1 1 160px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.map-pin {
+  background-color: var(#e21833);
+  color: var(#ffffff);
+  border: 2px solid var(#e21833);
+  border-radius: 4px;
+  padding: 12px;
+  flex: 1 1 160px;
+  text-align: center;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.map-pin:hover {
+  background-color: var(#9d1123);
+  border-color: var(#9d1123);
+}
+
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+th,
+td {
+  border: 1px solid var(#454545);
+  padding: 10px;
+  text-align: left;
+  font-size: 14px;
+}
+
+th {
+  background-color: var(#000000);
+  color: var(#ffffff);
+}
+
+td {
+  background-color: var(#ffffff);
+  color: var(#000000);
+}
+
+/* Lists and Links */
+.simple-list {
+  margin-left: 20px;
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+
+.simple-list li {
+  margin-bottom: 6px;
+}
+
+.text-link {
+  color: var(#000000);
+  font-weight: bold;
+  margin-right: 14px;
+  text-decoration: underline;
+}
+
+.text-link:hover {
+  color: var(#e21833);
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: var(#000000);
+}
+
+/* Footer (umd.edu black footer with red top bar) */
+footer {
+  background-color: var(#000000);
+  color: var(#ffffff);
+  border-top: 4px solid var(#e21833);
+  text-align: center;
+  padding: 18px;
+  margin-top: auto;
+  font-size: 13px;
+  display: flex;
+}
