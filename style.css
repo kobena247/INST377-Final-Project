@@ -6,8 +6,8 @@
 
 body {
   font-family: Arial, Helvetica, sans-serif;
-  background-color: var(#ffffff);
-  color: var(#000000);
+  background-color: #ffffff);
+  color: #000000);
   line-height: 1.5;
   min-height: 100vh;
   display: flex;
@@ -15,11 +15,12 @@ body {
 }
 
 /* Header and Navigation */
+
 header {
-  background-color: var(#ffffff);
-  color: var(#000000);
-  border-top: 5px solid var(#e21833);
-  border-bottom: 1px solid var(#000000);
+  background-color: #ffffff);
+  color: #000000);
+  border-top: 5px solid #e21833);
+  border-bottom: 1px solid #000000);
   padding: 14px 24px;
   display: flex;
   justify-content: space-between;
@@ -33,16 +34,16 @@ header {
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: var(#000000);
+  color: #000000;
 }
 
 .brand:hover .brand-title {
-  color: var(#e21833);
+  color: #e21833;
 }
 
 .logo-box {
-  background-color: var(#e21833);
-  color: var(#ffffff);
+  background-color: #e21833;
+  color: #ffffff;
   font-weight: bold;
   font-size: 20px;
   width: 36px;
@@ -57,12 +58,12 @@ header {
   font-size: 20px;
   font-weight: bold;
   display: block;
-  color: var(#000000);
+  color: #000000;
 }
 
 .brand-subtitle {
   font-size: 12px;
-  color: var(#454545);
+  color: #454545;
 }
 
 nav ul {
@@ -74,21 +75,19 @@ nav ul {
 
 nav a {
   text-decoration: none;
-  color: var(#000000);
+  color: #000000;
   font-weight: bold;
   padding: 8px 6px;
   border-bottom: 3px solid transparent;
 }
 
-nav a:hover {
-  color: var(#e21833);
-  border-bottom-color: var(#e21833);
+nav a:hover,
+nav a.active {
+  color: #e21833;
+  border-bottom-color: #e21833;
 }
 
-nav a.active {
-  color: var(#e21833);
-  border-bottom-color: var(#e21833);
-}
+
 
 .banner {
   align-items: center;
@@ -122,15 +121,30 @@ main {
 }
 
 /* Reusable Cards and Sections */
+.card {
+  background-color: #ffffff;
+  border: 1px solid #000000;
+  border-radius: 4px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+.card-highlight {
+  background-color: #ffffff;
+  border: 2px dashed #e21833;
+  border-radius: 4px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
 
 h2 {
-  color: var(#000000);
+  color: #000000;
   font-size: 20px;
   margin-bottom: 10px;
 }
 
 h3 {
-  color: var(#000000);
+  color: #000000;
   font-size: 16px;
   margin-bottom: 6px;
 }
@@ -140,7 +154,7 @@ h3 {
   font-weight: bold;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: var(#e21833);
+  color: #e21833;
   margin-bottom: 4px;
 }
 
@@ -155,25 +169,25 @@ input[type="text"],
 select {
   width: 100%;
   padding: 10px;
-  border: 1px solid var(#000000);
+  border: 1px solid #000000;
   border-radius: 4px;
   font-size: 14px;
-  background-color: var(#ffffff);
-  color: var(#000000);
+  background-color: #ffffff;
+  color: #000000;
 }
 
 input[type="text"]:focus,
 select:focus {
   outline: none;
-  border-color: var(#e21833);
+  border-color: #e21833;
 }
 
 .button,
 button {
   display: inline-block;
-  background-color: var(#e21833);
-  color: var(#ffffff);
-  border: 2px solid var(#e21833);
+  background-color: #e21833;
+  color: #ffffff;
+  border: 2px solid #e21833;
   padding: 9px 16px;
   border-radius: 4px;
   font-size: 14px;
@@ -184,23 +198,23 @@ button {
 
 .button:hover,
 button:hover {
-  background-color: var(#9d1123);
-  border-color: var(#9d1123);
+  background-color: #9d1123;
+  border-color: #9d1123;
 }
 
 /* Secondary Button */
 .button-secondary,
 .button-yellow {
-  background-color: var(#ffffff);
-  color: var(#000000);
-  border: 2px solid var(#000000);
+  background-color: #ffffff;
+  color: #000000;
+  border: 2px solid #000000;
 }
 
 .button-secondary:hover,
 .button-yellow:hover {
-  background-color: var(#ffffff);
-  color: var(#e21833);
-  border-color: var(#e21833);
+  background-color: #ffffff;
+  color: #e21833;
+  border-color: #e21833;
 }
 
 /* Filter Tabs */
@@ -215,31 +229,31 @@ button:hover {
   text-decoration: none;
   padding: 6px 14px;
   border-radius: 20px;
-  border: 1px solid var(#000000);
-  color: var(#000000);
-  background-color: var(#ffffff);
+  border: 1px solid #000000;
+  color: #000000;
+  background-color: #ffffff;
   font-size: 13px;
   font-weight: bold;
 }
 
 .filter-tag:hover {
-  color: var(#e21833);
-  border-color: var(#e21833);
+  color: #e21833;
+  border-color: #e21833;
 }
 
 /* Parking Lot List */
 .lot-item {
-  border: 1px solid var(#454545);
-  border-left: 5px solid var(#000000);
+  border: 1px solid #454545;
+  border-left: 5px solid #000000;
   border-radius: 4px;
   padding: 12px;
   margin-bottom: 12px;
-  background-color: var(#ffffff);
+  background-color: #ffffff;
 }
 
 .lot-item.selected-lot {
-  border: 1px solid var(#e21833);
-  border-left: 5px solid var(#e21833);
+  border: 1px solid #e21833;
+  border-left: 5px solid #e21833;
 }
 
 .lot-header {
@@ -252,8 +266,8 @@ button:hover {
 
 /* Campus Map  */
 .map-box {
-  background-color: var(#ffffff);
-  border: 2px solid var(#000000);
+  background-color: #ffffff;
+  border: 2px solid #000000;
   border-radius: 4px;
   padding: 18px;
   margin-bottom: 18px;
@@ -267,9 +281,9 @@ button:hover {
 }
 
 .building {
-  background-color: var(#ffffff);
-  color: var(#000000);
-  border: 1px solid var(#454545);
+  background-color: #ffffff;
+  color: #000000;
+  border: 1px solid #454545;
   border-radius: 4px;
   padding: 12px;
   flex: 1 1 160px;
@@ -279,9 +293,9 @@ button:hover {
 }
 
 .map-pin {
-  background-color: var(#e21833);
-  color: var(#ffffff);
-  border: 2px solid var(#e21833);
+  background-color: #e21833;
+  color: #ffffff;
+  border: 2px solid #e21833;
   border-radius: 4px;
   padding: 12px;
   flex: 1 1 160px;
@@ -292,8 +306,8 @@ button:hover {
 }
 
 .map-pin:hover {
-  background-color: var(#9d1123);
-  border-color: var(#9d1123);
+  background-color: #9d1123;
+  border-color: #9d1123;
 }
 
 
@@ -306,20 +320,20 @@ table {
 
 th,
 td {
-  border: 1px solid var(#454545);
+  border: 1px solid #454545;
   padding: 10px;
   text-align: left;
   font-size: 14px;
 }
 
 th {
-  background-color: var(#000000);
-  color: var(#ffffff);
+  background-color: #000000;
+  color: #ffffff;
 }
 
 td {
-  background-color: var(#ffffff);
-  color: var(#000000);
+  background-color: #ffffff;
+  color: #000000;
 }
 
 /* Lists and Links */
@@ -334,14 +348,14 @@ td {
 }
 
 .text-link {
-  color: var(#000000);
+  color: #000000;
   font-weight: bold;
   margin-right: 14px;
   text-decoration: underline;
 }
 
 .text-link:hover {
-  color: var(#e21833);
+  color: #e21833;
 }
 
 .form-group {
@@ -352,14 +366,14 @@ td {
   display: block;
   font-weight: bold;
   margin-bottom: 6px;
-  color: var(#000000);
+  color: #000000;
 }
 
 /* Footer (umd.edu black footer with red top bar) */
 footer {
-  background-color: var(#000000);
-  color: var(#ffffff);
-  border-top: 4px solid var(#e21833);
+  background-color: #000000;
+  color: #ffffff;
+  border-top: 4px solid #e21833;
   text-align: center;
   padding: 18px;
   margin-top: auto;
