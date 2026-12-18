@@ -2,6 +2,8 @@ let map = null;
 let userMarker = null;
 let lotMarkers = [];
 let allLots = [];
+let currentLat = DEFAULT_LAT;
+let currentLng = DEFAULT_LNG;
 
 window.onload = async function () {
   map = L.map("campus-map").setView([38.9897, -76.9426], 15);
@@ -12,14 +14,143 @@ window.onload = async function () {
   }).addTo(map);
 
   allLots = await getParkingLots();
-  addParkingPins(allLots);
 
-  // Show the list right away using the default campus location,
-  // then re-rank once we know where the user actually is
-  renderLotList(allLots, DEFAULT_LAT, DEFAULT_LNG);
+  setupSearch();
+  refreshList();
 
   askForUserLocation();
 };
+
+function setupSearch() {
+  const form = document.getElementById("search-form");
+  const input = document.getElementById("lot-search");
+
+  if (!form || !input) {
+    return;
+  }
+
+  // Pressing Enter or clicking Search filters without leaving the page
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    refreshList();
+  });
+
+  // Also filter live as the user types
+  input.addEventListener("input", refreshList);
+}
+
+// Re-draws the sidebar list and the map pins for the current search text
+function refreshList() {
+  const input = document.getElementById("lot-search");
+  const query = input ? input.value.trim().toLowerCase() : "";
+
+  const results = getResults(allLots, currentLat, currentLng, query);
+
+  renderLotList(results, query);
+
+  // With a search, show only matching pins; otherwise show every lot
+  if (query === "") {
+    addParkingPins(allLots);
+  } else {
+    const matchedLots = [];
+    for (let i = 0; i < results.length; i++) {
+      matchedLots.push(results[i].lot);
+    }
+    addParkingPins(matchedLots);
+    fitMapToLots(matchedLots);
+  }
+}
+
+// Returns [{ lot, miles }] sorted by distance from the user
+function getResults(lots, userLat, userLng, query) {
+  const results = [];
+
+  for (let i = 0; i < lots.length; i++) {
+    const lot = lots[i];
+
+    if (query === "") {
+      // No search: only lots that currently have open spaces
+      if (lot.available_spots <= 0) {
+        continue;
+      }
+    } else {
+      // Search: match against name, address, type and permit label
+      const searchable = (
+        lot.name + " " + lot.address + " " + lot.type + " " + lot.access_label
+      ).toLowerCase();
+
+      if (searchable.indexOf(query) === -1) {
+        continue;
+      }
+    }
+
+    results.push({
+      lot: lot,
+      miles: distanceMiles(userLat, userLng, lot.lat, lot.lng)
+    });
+  }
+
+  results.sort(function (a, b) { return a.miles - b.miles; });
+
+  if (query === "") {
+    return results.slice(0, 3);
+  }
+  return results;
+}
+
+function renderLotList(results, query) {
+  const listEl = document.getElementById("lot-list");
+  const headingEl = document.getElementById("list-heading");
+  if (!listEl) {
+    return;
+  }
+
+  if (headingEl) {
+    headingEl.textContent = query === ""
+      ? "Nearby Parking"
+      : "Search Results (" + results.length + ")";
+  }
+
+  listEl.innerHTML = "";
+
+  if (results.length === 0) {
+    const message = document.createElement("p");
+    if (query === "") {
+      message.textContent = "No lots with open spaces right now.";
+    } else {
+      message.textContent = 'No parking lots match "' + query + '". Try a lot name, street, or "garage".';
+    }
+    listEl.appendChild(message);
+    return;
+  }
+
+  for (let i = 0; i < results.length; i++) {
+    const lot = results[i].lot;
+
+    // Estimate: walking about 3 mph = 20 minutes per mile
+    let walkMinutes = Math.round(results[i].miles * 20);
+    if (walkMinutes < 1) {
+      walkMinutes = 1;
+    }
+
+    const spaces = lot.available_spots > 0
+      ? lot.available_spots + " spaces available"
+      : "Lot full right now";
+
+    const item = document.createElement("div");
+    item.className = "lot-item";
+    item.innerHTML =
+      '<div class="lot-header">' +
+        '<span><span class="rank-badge">' + (i + 1) + '</span><strong>' + lot.name + '</strong></span>' +
+        '<span class="walk-time">~' + walkMinutes + ' min walk</span>' +
+      '</div>' +
+      '<p>' + lot.address + ' - ' + lot.access_label + '</p>' +
+      '<p><strong>' + spaces + '</strong></p>' +
+      '<a href="directions.html#' + lot.id + '" class="text-link">Get directions</a>';
+
+    listEl.appendChild(item);
+  }
+}
 
 function addParkingPins(lots) {
   for (let i = 0; i < lotMarkers.length; i++) {
@@ -49,6 +180,24 @@ function addParkingPins(lots) {
   }
 }
 
+// Zooms the map so every matching lot is visible
+function fitMapToLots(lots) {
+  if (lots.length === 0) {
+    return;
+  }
+
+  if (lots.length === 1) {
+    map.setView([lots[0].lat, lots[0].lng], 17);
+    return;
+  }
+
+  const points = [];
+  for (let i = 0; i < lots.length; i++) {
+    points.push([lots[i].lat, lots[i].lng]);
+  }
+  map.fitBounds(points, { padding: [40, 40] });
+}
+
 // Straight-line distance in miles between two coordinates
 function distanceMiles(lat1, lng1, lat2, lng2) {
   const R = 3958.8;
@@ -61,56 +210,6 @@ function distanceMiles(lat1, lng1, lat2, lng2) {
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-function renderLotList(lots, userLat, userLng) {
-  const listEl = document.getElementById("lot-list");
-  if (!listEl) {
-    return;
-  }
-
-  // Only lots with open spots, each tagged with its distance from the user
-  const ranked = [];
-  for (let i = 0; i < lots.length; i++) {
-    if (lots[i].available_spots > 0) {
-      ranked.push({
-        lot: lots[i],
-        miles: distanceMiles(userLat, userLng, lots[i].lat, lots[i].lng)
-      });
-    }
-  }
-
-  ranked.sort(function (a, b) { return a.miles - b.miles; });
-  const closest = ranked.slice(0, 3);
-
-  listEl.innerHTML = "";
-
-  if (closest.length === 0) {
-    listEl.innerHTML = "<p>No lots with open spaces right now.</p>";
-    return;
-  }
-
-  for (let i = 0; i < closest.length; i++) {
-    const lot = closest[i].lot;
-    // Estimate: walking about 3 mph = 20 minutes per mile
-    let walkMinutes = Math.round(closest[i].miles * 20);
-    if (walkMinutes < 1) {
-      walkMinutes = 1;
-    }
-
-    const item = document.createElement("div");
-    item.className = "lot-item";
-    item.innerHTML =
-      '<div class="lot-header">' +
-        '<span><span class="rank-badge">' + (i + 1) + '</span><strong>' + lot.name + '</strong></span>' +
-        '<span class="walk-time">~' + walkMinutes + ' min walk</span>' +
-      '</div>' +
-      '<p>' + lot.address + ' - ' + lot.access_label + '</p>' +
-      '<p><strong>' + lot.available_spots + ' spaces available</strong></p>' +
-      '<a href="directions.html#' + lot.id + '" class="text-link">View directions</a>';
-
-    listEl.appendChild(item);
-  }
-}
-
 function askForUserLocation() {
   const statusEl = document.getElementById("location-status");
   if (statusEl) {
@@ -121,6 +220,9 @@ function askForUserLocation() {
     if (userMarker !== null) {
       map.removeLayer(userMarker);
     }
+
+    currentLat = lat;
+    currentLng = lng;
 
     const userIcon = L.divIcon({
       className: "",
@@ -143,7 +245,7 @@ function askForUserLocation() {
       userMarker.bindPopup("<strong>You are here</strong>");
     }
 
-    // Re-rank the sidebar based on where the user actually is
-    renderLotList(allLots, lat, lng);
+    // Re-rank results based on where the user actually is
+    refreshList();
   });
 }

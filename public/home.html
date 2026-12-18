@@ -46,23 +46,16 @@
   <p class="label-small">Parking Finder</p>
   <h2>Where are you headed?</h2>
 
-  <form class="search-form" action="directions.html" method="get">
-    <input type="text" name="query" placeholder="Search campus buildings or lots">
-    <button type="submit">Go</button>
+  <form class="search-form" id="search-form">
+    <input type="text" id="lot-search" placeholder="Search parking lots (e.g. Lot 9B, garage, Regents)" autocomplete="off">
+    <button type="submit">Search</button>
   </form>
 
-  <div class="filters">
-    <a href="home.html" class="filter-tag">All parking</a>
-    <a href="directions.html" class="filter-tag">Student</a>
-    <a href="directions.html" class="filter-tag">Visitor</a>
-  </div>
+  <h3 id="list-heading">Nearby Parking</h3>
 
-  <h3>Nearby Parking</h3>
-
-  <div id="lot-list"></div></section>
-
-<!-- Right Column: Campus Map Overview using API -->
-<section class="content-area">
+  <div id="lot-list"></div>
+</div>
+</section>
 <div class="map-box">
   <p class="label-small">UMD Campus</p>
   <h2>College Park, Maryland</h2>
