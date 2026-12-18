@@ -1,12 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
-<HTML>
 <head>
-  <meta char="UTF-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>TestuPark - Home</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="parkingData.js"></script>
+<script src="homeMap.js"></script>
 <body>
   <header>
       <a href="home.html" class="brand">
@@ -100,7 +104,8 @@
   <h2>College Park, Maryland</h2>
   <p>Select a parking lot below to jump straight to walking directions.</p>
 
-  <p>Parking Lot Map</p>
+  <p id="location-status" class="lot-meta"></p>
+  <div id="campus-map" class="map-container"></div>
 </div>
 
 
@@ -113,4 +118,4 @@
 </footer>
 </body>
 
-</HTML>
+</html>
