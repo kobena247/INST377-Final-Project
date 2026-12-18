@@ -21,6 +21,20 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'home.html'));
 });
 
+app.get('/api/parking-lots', async (req, res) => {
+    const { data, error } = await supabase
+        .from('parking_lots')
+        .select('*')
+        .order('name');
+
+    if (error) {
+        console.error('Supabase error:', error);
+        return res.status(500).json({ error: error.message });
+    }
+
+    res.json(data);
+});
+
 
 if (require.main === module) {
     app.listen(port, () => {

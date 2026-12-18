@@ -85,9 +85,21 @@ const FALLBACK_PARKING_LOTS = [
 ];
 
 async function getParkingLots() {
-    return FALLBACK_PARKING_LOTS;
+    try {
+        const response = await fetch("/api/parking-lots");
+        if (!response.ok) {
+            throw new Error("API returned " + response.status);
+        }
+        const lots = await response.json();
+        if (lots.length === 0) {
+            return FALLBACK_PARKING_LOTS;
+        }
+        return lots;
+    } catch (err) {
+        console.error("Could not load parking lots, using fallback:", err);
+        return FALLBACK_PARKING_LOTS;
+    }
 }
-
 /* ^^^ Placeholder for now */
 
 function getUserLocation(done) {

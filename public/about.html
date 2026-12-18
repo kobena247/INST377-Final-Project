@@ -6,6 +6,8 @@
     <title>TestuPark - About</title>
     <link rel="stylesheet" href="style.css">
 </head>
+<script src="parkingData.js"></script>
+<script src="about.js"></script>
 <body>
     <header>
         <a href="home.html" class="brand">
@@ -39,19 +41,16 @@
     </section>
 
     <section class="card">
-        <h2>Campus Parking Lots</h2>
         <table>
+          <thead>
             <tr>
-                <th>Parking Lot/Garage</th>
-                <th>Total Spots</th>
-                <th>Permit Types</th>
+              <th>Parking Lot/Garage</th>
+              <th>Total Spots</th>
+              <th>Permit Types</th>
             </tr>
-            <tr>
-            <!--Call the Parking Lot Name from Supabase-->
-            <!--Call the Total Parking Lot Spaces from Supabase-->
-            <!--Call the Different Type of Permits-->
-            </tr>
-      </table>
+          </thead>
+          <tbody id="lots-table-body"></tbody>
+        </table>
     </section>
     </main>
 

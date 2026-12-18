@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>TestuPark - Directions</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TestuPark - Directions</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
@@ -24,22 +25,37 @@
       </ul>
     </nav>
   </header>
-  
+
   <section class="banner">
     <div>
-        <h1>Campus Walking Directions</h1>
-        <p>Step-by-step routes to nearby UMD lots</p>
+      <h1>Directions to Your Lot</h1>
+      <p>Step-by-step driving route to your selected UMD lot</p>
     </div>
-    </section>
+  </section>
 
-    <main>
-        <section class="card">
-            <h2>Directions</h2>
-            <p></p>
-        </section>
-    </main>
-    <footer>
-        <p>TestuPark - University of Maryland Campus Parking Helper</p>
-    </footer>
+  <main>
+    <div class="status-bar">
+      <span id="route-status">Loading...</span>
+    </div>
+
+    <section class="card">
+      <h2 id="route-title">Directions</h2>
+      <p id="route-summary" class="lot-meta"></p>
+      <div id="route-map" class="route-map-container"></div>
+
+      <div class="directions-steps">
+        <h3>Turn-by-turn</h3>
+        <ol id="route-steps" class="simple-list"></ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>TestuPark - University of Maryland Campus Parking Helper</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="parkingData.js"></script>
+  <script src="directions.js"></script>
 </body>
 </html>
