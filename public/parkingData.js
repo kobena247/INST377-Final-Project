@@ -10,7 +10,7 @@ const FALLBACK_PARKING_LOTS = [
         name: "Lot 1B",
         address: "7751 Alumni Dr",
         type: "student",
-        accessLabel: "Student / Permit parking",
+        access_label: "Student / Permit parking",
         lat: 38.9862,
         lng: -76.9494,
         available_spots: 23,

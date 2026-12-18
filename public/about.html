@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta char="UTF-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>TestuPark - About</title>
     <link rel="stylesheet" href="style.css">
@@ -11,8 +11,8 @@
         <a href="home.html" class="brand">
             <span class="logo-box">P</span>
             <span>
-            <span class="brand-title">TestuPark</span>
-            <span class="brand-subtitle">University of Maryland</span>
+                <span class="brand-title">TestuPark</span>
+                <span class="brand-subtitle">University of Maryland</span>
             </span>
         </a>
         <nav>
@@ -23,71 +23,74 @@
             </ul>
         </nav>
     </header>
-  
-  <section class="banner">
-    <div>
-        <h1>About Us & The UMD Parking Lots</h1>
-        <p>Our purpose and the list of campus parking lots.</p>
-    </div>
-  </section>
 
-  <main>
-    <section class="card">
-        <h2>Our Purpose</h2>
-        <p>TestuPark is an app designed for UMD commuters who may face difficulty finding parking on campus due to the time they may arrive on campus. This website aims to reduce the amount of time spent by students, faculty, staff, and visitors looking for parking by allowing students to see the closest parking lots with parking availability. 
-</p>
-    </section>
-
-    <section class="card">
-        <p class="label-small">Campus Lots Gallery</p>
-        <h2>UMD Parking Lot Pictures</h2>
-        <p id="slider-status" class="slider-status">Loading parking lot data...</p>
-        <div class="slider-box">
-        <!-- Parking Lot Picture  -->
-        <div class="slider-image-wrap">
-            <img id="slider-image" class="slider-image" src="" alt="UMD Parking Lot">
-        </div>
-
-        <!-- Previous / Next Controls -->
-        <div class="slider-controls">
-          <button type="button" id="prev-btn" class="button button-secondary">&larr; Previous</button>
-          <span id="slider-counter" class="slider-counter">0 / 0</span>
-          <button type="button" id="next-btn" class="button">Next &rarr;</button>
-        </div>
-
-        <!-- Parking Lot Data from Supabase-->
-        <div class="slider-data">
-          <div class="lot-header">
-            <h3 id="lot-name">Loading...</h3>
-            <span id="lot-spots" class="walk-time">-- open</span>
-          </div>
-
-          <table>
-            <tr>
-                <th>Address</th>
-                <td id="lot-address">--</td>
-            </tr>
-            <tr>
-                <th>Parking Type</th>
-                <td id="lot-access">--</td>
-            </tr>
-            <tr>
-                <th>Availability</th>
-                <td id="lot-availability">--</td>
-            </tr>
-          </table>
-
-          <p class="action-row">
-            <a id="lot-directions-link" href="directions.html" class="text-link">Get driving directions to this lot</a>
-          </p>
+    <section class="banner">
+        <div>
+            <h1>About Us &amp; The UMD Parking Lots</h1>
+            <p>Our purpose and the list of campus parking lots.</p>
         </div>
     </section>
+
+    <main>
+        <section class="card">
+            <h2>Our Purpose</h2>
+            <p>TestuPark is an app designed for UMD commuters who may face difficulty finding parking on campus due to the time they may arrive on campus. This website aims to reduce the amount of time spent by students, faculty, staff, and visitors looking for parking by allowing students to see the closest parking lots with parking availability.</p>
+        </section>
+
+        <section class="card">
+            <p class="label-small">Campus Lots Gallery</p>
+            <h2>UMD Parking Lot Pictures</h2>
+            <p id="slider-status" class="slider-status">Loading parking lot data...</p>
+
+            <div class="slider-box">
+                <div class="slider-image-wrap">
+                    <img id="slider-image" class="slider-image" src="" alt="UMD Parking Lot">
+                </div>
+
+                <div class="slider-controls">
+                    <button type="button" id="prev-btn" class="button button-secondary">&larr; Previous</button>
+                    <span id="slider-counter" class="slider-counter">0 / 0</span>
+                    <button type="button" id="next-btn" class="button">Next &rarr;</button>
+                </div>
+
+                <div class="slider-data">
+                    <div class="lot-header">
+                        <h3 id="lot-name">Loading...</h3>
+                        <span id="lot-spots" class="walk-time">-- open</span>
+                    </div>
+
+                    <table>
+                        <tr>
+                            <th>Address</th>
+                            <td id="lot-address">--</td>
+                        </tr>
+                        <tr>
+                            <th>Parking Type</th>
+                            <td id="lot-access">--</td>
+                        </tr>
+                        <tr>
+                            <th>Availability</th>
+                            <td id="lot-availability">--</td>
+                        </tr>
+                        <tr>
+                            <th>Notes</th>
+                            <td id="lot-notes">--</td>
+                        </tr>
+                    </table>
+
+                    <p class="action-row">
+                        <a id="lot-directions-link" href="directions.html" class="button">Get driving directions to this lot</a>
+                    </p>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="slider.js"></script>
     <footer>
         <p>TestuPark - University of Maryland Campus Parking Helper</p>
     </footer>
+
+    <script src="parkingData.js"></script>
+    <script src="slider.js"></script>
 </body>
 </html>

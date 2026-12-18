@@ -1,110 +1,43 @@
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
-
-
-/* update with supabase later */
-const FALLBACK_SLIDER_LOTS = [
-    {
-        id: "lot-1b",
-        name: "Lot 1B",
-        address: "7751 Alumni Dr",
-        access_label: "Student / Permit parking",
-        available_spots: 23,
-        total_spots: 120,
-        notes: "Unrestricted after 4:00 PM on weekdays and on weekends.",
-        image_url: "images/lot-1b.png"
-    },
-    {
-        id: "lot-9b",
-        name: "Lot 9B",
-        address: "8500 Paint Branch Dr",
-        access_label: "Student / Permit parking",
-        available_spots: 11,
-        total_spots: 85,
-        notes: "Located near Paint Branch Drive and Regents Drive Garage.",
-        image_url: "images/lot-9b.png"
-    },
-    {
-        id: "terrapin-trail-garage",
-        name: "Terrapin Trail Garage",
-        address: "4155 Terrapin Trail",
-        access_label: "Student & Visitor garage",
-        available_spots: 42,
-        total_spots: 250,
-        notes: "Covered parking close to XFINITY Center and Campus Recreation.",
-        image_url: "images/terrapin-trail-garage.png"
-    },
-    {
-        id: "mowatt-lane-garage",
-        name: "Mowatt Lane Garage",
-        address: "7591 Mowatt Ln",
-        access_label: "Visitor & Permit garage",
-        available_spots: 64,
-        total_spots: 1628,
-        notes: "Hourly visitor pay stations available on south campus.",
-        image_url: "images/mowatt-lane-garage.png"
-    }
-];
+// Shown when a lot has no photo yet (or the image file is missing)
+const PLACEHOLDER_SVG =
+  "<svg xmlns='http://www.w3.org/2000/svg' width='800' height='360'>" +
+  "<rect width='100%' height='100%' fill='#454545'/>" +
+  "<text x='50%' y='50%' fill='#ffffff' font-family='Arial' font-size='28' " +
+  "text-anchor='middle'>No photo available</text></svg>";
+const PLACEHOLDER_IMAGE = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(PLACEHOLDER_SVG);
 
 let sliderLots = [];
 let currentIndex = 0;
 
 window.onload = async function () {
+    const statusEl = document.getElementById("slider-status");
+
     document.getElementById("prev-btn").onclick = prevSlide;
     document.getElementById("next-btn").onclick = nextSlide;
 
-    sliderLots = await loadLotsFromSupabase();
+    // Same data source as the Home and Directions pages
+    sliderLots = await getParkingLots();
 
-    if (sliderLots.length > 0) {
-        showSlide(0);
+    if (sliderLots.length === 0) {
+        statusEl.textContent = "No parking lots found.";
+        return;
     }
+
+    statusEl.textContent = sliderLots.length + " parking lots loaded.";
+    showSlide(0);
 };
 
-// Fetch parking lot pictures and details from Supabase
-async function loadLotsFromSupabase() {
-    const statusEl = document.getElementById("slider-status");
-
-    if (
-        // UPDATE LATER
-        SUPABASE_URL === "" ||
-        SUPABASE_ANON_KEY === "" ||
-        typeof window.supabase === "undefined"
-    ) {
-        statusEl.textContent = "Showing sample lot data (add your Supabase URL and key in js/aboutSlider.js for live data).";
-        return FALLBACK_SLIDER_LOTS;
-    }
-
-    try {
-        const supabaseClient = window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_ANON_KEY
-        );
-
-        const result = await supabaseClient
-        .from("parking_lots")
-        .select("id, name, address, access_label, available_spots, total_spots, notes, image_url")
-        .order("name", { ascending: true });
-
-        if (result.error || !result.data || result.data.length === 0) {
-        statusEl.textContent = "Could not load Supabase records — showing sample lot data.";
-        return FALLBACK_SLIDER_LOTS;
-        }
-
-        statusEl.textContent = "Live parking lot data loaded from Supabase.";
-        return result.data;
-    } catch (err) {
-        statusEl.textContent = "Unable to connect to Supabase — showing sample lot data.";
-        return FALLBACK_SLIDER_LOTS;
-    }
-}
-
-// Update the picture and the Supabase data below it
+// Update the picture, the data below it, and the directions link
 function showSlide(index) {
     currentIndex = index;
     const lot = sliderLots[currentIndex];
 
     const imgEl = document.getElementById("slider-image");
-    imgEl.src = lot.image_url;
+    imgEl.onerror = function () {
+        imgEl.onerror = null; // avoid an infinite loop if the placeholder fails
+        imgEl.src = PLACEHOLDER_IMAGE;
+    };
+    imgEl.src = lot.image_url ? lot.image_url : PLACEHOLDER_IMAGE;
     imgEl.alt = lot.name + " at University of Maryland";
 
     document.getElementById("slider-counter").textContent =
@@ -117,10 +50,12 @@ function showSlide(index) {
     document.getElementById("lot-availability").textContent =
         lot.available_spots + " of " + lot.total_spots + " spaces available";
     document.getElementById("lot-notes").textContent = lot.notes || "No additional notes.";
+
+    // This is the line that makes the directions work: it passes the lot id
+    // to directions.html, which looks the lot up and draws the route
     document.getElementById("lot-directions-link").href = "directions.html#" + lot.id;
 }
 
-// Move to the previous parking lot picture
 function prevSlide() {
     if (sliderLots.length === 0) return;
 
@@ -131,7 +66,6 @@ function prevSlide() {
     showSlide(newIndex);
 }
 
-// Move to the next parking lot picture
 function nextSlide() {
     if (sliderLots.length === 0) return;
 
