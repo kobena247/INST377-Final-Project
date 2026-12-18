@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
+    <meta char="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>TestuPark - About</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<script src="parkingData.js"></script>
-<script src="about.js"></script>
 <body>
     <header>
         <a href="home.html" class="brand">
@@ -41,19 +39,53 @@
     </section>
 
     <section class="card">
-        <table>
-          <thead>
+        <p class="label-small">Campus Lots Gallery</p>
+        <h2>UMD Parking Lot Pictures</h2>
+        <p id="slider-status" class="slider-status">Loading parking lot data...</p>
+        <div class="slider-box">
+        <!-- Parking Lot Picture  -->
+        <div class="slider-image-wrap">
+            <img id="slider-image" class="slider-image" src="" alt="UMD Parking Lot">
+        </div>
+
+        <!-- Previous / Next Controls -->
+        <div class="slider-controls">
+          <button type="button" id="prev-btn" class="button button-secondary">&larr; Previous</button>
+          <span id="slider-counter" class="slider-counter">0 / 0</span>
+          <button type="button" id="next-btn" class="button">Next &rarr;</button>
+        </div>
+
+        <!-- Parking Lot Data from Supabase-->
+        <div class="slider-data">
+          <div class="lot-header">
+            <h3 id="lot-name">Loading...</h3>
+            <span id="lot-spots" class="walk-time">-- open</span>
+          </div>
+
+          <table>
             <tr>
-              <th>Parking Lot/Garage</th>
-              <th>Total Spots</th>
-              <th>Permit Types</th>
+                <th>Address</th>
+                <td id="lot-address">--</td>
             </tr>
-          </thead>
-          <tbody id="lots-table-body"></tbody>
-        </table>
+            <tr>
+                <th>Parking Type</th>
+                <td id="lot-access">--</td>
+            </tr>
+            <tr>
+                <th>Availability</th>
+                <td id="lot-availability">--</td>
+            </tr>
+          </table>
+
+          <p class="action-row">
+            <a id="lot-directions-link" href="directions.html" class="text-link">Get driving directions to this lot</a>
+          </p>
+        </div>
     </section>
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/slider.js"></script>
     <footer>
         <p>TestuPark - University of Maryland Campus Parking Helper</p>
     </footer>
