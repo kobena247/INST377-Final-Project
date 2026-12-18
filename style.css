@@ -380,3 +380,81 @@ footer {
   font-size: 13px;
   display: flex;
 }
+
+
+/* API Styling (openstreetmap & osrm) */
+.map-container {
+  width: 100%;
+  height: 460px;
+  border: 2px solid #000000;
+  border-radius: 4px;
+  margin-top: 12px;
+}
+
+.route-map-container {
+  width: 100%;
+  height: 320px;
+  border: 2px solid #000000;
+  border-radius: 4px;
+  margin-top: 12px;
+}
+
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid #000000;
+  border-left: 5px solid #e21833;
+  border-radius: 4px;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+.pin-parking {
+  background-color: #e21833;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  line-height: 24px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 13px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+}
+
+.pin-user {
+  background-color: #000000;
+  color: #ffffff;
+  border: 3px solid #e21833;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  box-shadow: 0 0 0 4px rgba(226, 24, 51, 0.25);
+}
+
+.rank-badge {
+  background-color: #e21833;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 12px;
+  margin-right: 8px;
+}
+
+.lot-meta {
+  font-size: 14px;
+  color: #454545;
+  margin: 6px 0 10px;
+}
+
+.directions-steps {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #454545;
+}
