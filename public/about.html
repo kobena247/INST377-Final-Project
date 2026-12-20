@@ -45,42 +45,30 @@
         <section class="card">
             <p class="label-small">Campus Lots Gallery</p>
             <h2>UMD Parking Lot Pictures</h2>
-            <p id="slider-status" class="slider-status">Loading parking lot data...</p>
+            <p id="slider-status" class="slider-status"></p>
 
             <div class="slider-box">
                 <div class="slider-image-wrap">
-                    <img id="slider-image" class="slider-image" src="" alt="UMD Parking Lot">
+                    <img id="slider-image" class="slider-image" alt="">
                 </div>
 
                 <div class="slider-controls">
                     <button type="button" id="prev-btn" class="button button-secondary">&larr; Previous</button>
-                    <span id="slider-counter" class="slider-counter">0 / 0</span>
+                    <span id="slider-counter" class="slider-counter"></span>
                     <button type="button" id="next-btn" class="button">Next &rarr;</button>
                 </div>
 
                 <div class="slider-data">
                     <div class="lot-header">
-                        <h3 id="lot-name">Loading...</h3>
-                        <span id="lot-spots" class="walk-time">-- open</span>
+                        <h3 id="lot-name"></h3>
+                        <span id="lot-spots" class="walk-time"></span>
                     </div>
 
                     <table>
-                        <tr>
-                            <th>Address</th>
-                            <td id="lot-address">--</td>
-                        </tr>
-                        <tr>
-                            <th>Parking Type</th>
-                            <td id="lot-access">--</td>
-                        </tr>
-                        <tr>
-                            <th>Availability</th>
-                            <td id="lot-availability">--</td>
-                        </tr>
-                        <tr>
-                            <th>Notes</th>
-                            <td id="lot-notes">--</td>
-                        </tr>
+                        <tr><th>Address</th><td id="lot-address"></td></tr>
+                        <tr><th>Parking Type</th><td id="lot-access"></td></tr>
+                        <tr><th>Availability</th><td id="lot-availability"></td></tr>
+                        <tr><th>Notes</th><td id="lot-notes"></td></tr>
                     </table>
 
                     <p class="action-row">
@@ -88,8 +76,12 @@
                     </p>
                 </div>
             </div>
+
+            <noscript>
+                <p class="slider-status">Turn on JavaScript to see the parking lot gallery.</p>
+            </noscript>
         </section>
-    </main>
+        </main>
 
     <footer>
         <p>TestuPark - University of Maryland Campus Parking Helper</p>

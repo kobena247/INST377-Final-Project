@@ -15,7 +15,6 @@ window.onload = async function () {
     document.getElementById("prev-btn").onclick = prevSlide;
     document.getElementById("next-btn").onclick = nextSlide;
 
-    // Same data source as the Home and Directions pages
     sliderLots = await getParkingLots();
 
     if (sliderLots.length === 0) {
@@ -23,10 +22,14 @@ window.onload = async function () {
         return;
     }
 
-    statusEl.textContent = sliderLots.length + " parking lots loaded.";
+    if (usingFallbackData) {
+        statusEl.textContent = "Showing sample data (database unavailable). " + sliderLots.length + " lots.";
+    } else {
+        statusEl.textContent = "Live data from the database. " + sliderLots.length + " lots.";
+    }
+
     showSlide(0);
 };
-
 // Update the picture, the data below it, and the directions link
 function showSlide(index) {
     currentIndex = index;
