@@ -71,17 +71,6 @@ const FALLBACK_PARKING_LOTS = [
         available_spots: 15,
         total_spots: 110
     },
-    {
-        id: "lot-l",
-        name: "Lot L (Regents Dr)",
-        address: "7805 Regents Dr",
-        type: "visitor",
-        access_label: "Permit & Visitor area",
-        lat: 38.9856,
-        lng: -76.9391,
-        available_spots: 9,
-        total_spots: 60
-    }
 ];
 
 let usingFallbackData = false;
