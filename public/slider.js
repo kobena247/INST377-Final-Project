@@ -16,6 +16,9 @@ window.onload = async function () {
     document.getElementById("next-btn").onclick = nextSlide;
 
     sliderLots = await getParkingLots();
+    console.table(sliderLots.map(function (l) {
+    return { id: l.id, name: l.name, address: l.address, image: l.image_url };
+    }));
 
     if (sliderLots.length === 0) {
         statusEl.textContent = "No parking lots found.";
